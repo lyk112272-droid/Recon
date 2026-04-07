@@ -1,0 +1,36 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "native-debug",
+      "displayName": "Native Debug",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "artifacts/native/build",
+      "cacheVariables": {
+        "CMAKE_INSTALL_PREFIX": "artifacts/native/install"
+      }
+    },
+    {
+      "name": "native-release",
+      "displayName": "Native Release",
+      "inherits": "native-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/artifacts/native/install"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-native-debug",
+      "configurePreset": "native-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "build-native-release",
+      "configurePreset": "native-release",
+      "configuration": "Release"
+    }
+  ]
+}
