@@ -18,6 +18,10 @@ C++ engine so the reconstruction DLL can later be reused by other tools.
   - Native C++ DLL project built with `CMake`.
 - `docs/architecture.md`
   - High-level architecture, boundaries, and build responsibilities.
+- `docs/roadmap`
+  - UI and engine progress notes for ongoing implementation planning.
+- `docs/project-status`
+  - handoff notes and work logs for resuming from another PC or contributor.
 - `scripts`
   - PowerShell helpers for managed build, native build, and local development.
 
