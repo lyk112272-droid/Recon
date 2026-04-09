@@ -31,6 +31,8 @@ The intended split is:
   - native C++ DLL scaffold built through `CMake`
 - `docs/architecture.md`
   - architecture and data-flow notes
+- `docs/ui`
+  - reference UI analysis and proposed information architecture for `Recon`
 - `docs/roadmap`
   - future work split into UI and engine tracks
 - `scripts`
@@ -58,14 +60,21 @@ The following were verified in the current environment:
 
 ## Current UI state
 
-- Main window layout exists.
-- Placeholder panels exist for:
-  - axial slice
-  - coronal slice
-  - sagittal slice
-  - 3D renderer host
-  - reconstruction session controls
-  - native engine status
+- Main window now separates work into:
+  - `Reconstruction`
+  - `Visualization`
+- Reconstruction mode currently includes:
+  - left-side category tabs: `Proj`, `Vol`, `Geo`, `Algo`, `GPU`, `Tool`
+  - single large projection preview area
+  - projection frame slider
+  - histogram and run-status area
+- Visualization mode currently includes:
+  - 4-up viewer layout for orthogonal slices and 3D view
+  - per-view expand and collapse behavior
+- The `Algo` tab now uses:
+  - a 2-column algorithm list
+  - a fixed detail panel below the list
+  - active-state highlighting
 - No real dataset loader is connected yet.
 - No real image buffers are rendered in the UI yet.
 
@@ -100,9 +109,10 @@ pwsh ./scripts/dev.ps1 -BuildNative
 
 ### UI track
 
-1. Replace placeholder text with actual command buttons and state summaries.
-2. Add a reusable slice viewer control.
-3. Render one sample grayscale buffer in the axial view first.
+1. Replace viewer placeholders with real image buffers.
+2. Build a reusable slice viewer control for axial, coronal, and sagittal modes.
+3. Connect the histogram range control to actual preview values.
+4. Decide which top toolbar actions should stay as text and which should become icons.
 
 ### Engine track
 
@@ -113,6 +123,7 @@ pwsh ./scripts/dev.ps1 -BuildNative
 ## Related documents
 
 - `docs/architecture.md`
+- `docs/ui/recon-ui-information-architecture.md`
 - `docs/roadmap/README.md`
 - `docs/roadmap/ui-roadmap.md`
 - `docs/roadmap/engine-roadmap.md`
